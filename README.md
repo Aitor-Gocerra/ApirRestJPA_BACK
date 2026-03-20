@@ -1,93 +1,166 @@
-# Gomez_Aitor_ApiRestJPA
+# Base API
+
+Proyecto Base para creación de api.
+
+
+### Comenzando 🚀
+
+Las tecnologías incluidas en este proyecto base son las siguientes:
+
+	- Spring Boot
+	- Spring Data JPA
+	- Spring Data Rest
+	- Spring Data Rest Hal
+	- Jwt
+	- Profiles
+	- Jndi
+	- SSL
+	- jib
+    - NewRelic
+
+
+Para generar una nueva a partir de este proyecto hay que seguir los siguientes pasos:
+
+	1.- Clonar proyecto en el directorio deseado.
+	2.- Eliminar directorio .git del proyecto clonado.
+	3.- Subir proyecto al nuevo repositorio creado para el nuevo proyecto.
+
+Para personalizar el código para la nueva API hay que:
+
+	1.- Cambiar el contexto de la aplicación en el fichero yml. 
+		La propiedad que indica el contexto es: 
+			server.servlet.context-path
+	
+	2.- Cambiar el nombre del paquete principal del proyecto. El actual se corresponde con "com.preving.restapi.base"
+	
+	3.- Cambiar el nombre de la clase principal del proyecto: "RestApiBaseApplication"
+	
+	4.- Cambiar el nombre de generación del war en el fichero build.gradle.
+	
+	5.- Editar las conexiones necesarias para la nueva API. 
+		Bastará con modificar los datasource para el profile dev , demo y prod dentro del fichero application.yml
+		
+	6.-	En el fichero /conf/DataBaseConf tenemos las diferentes configuraciones según los diferentes perfiles.
+        También tenemos que editar las propiedades que referencia al package base de la aplicación
+    
+    7.- Modificar el nombre de la aplicación en NewRelic en el archivo jib/newrelic/newrelic.yml (app_name)
+
+    8.- Cambiar mainClass y nombre de imagen en las tareas jar y jib de build.gradle.
+    
+    9.- Modificar nombre aplicación, servicio y deployment en los manifiestos de k8s (carpeta k8s).
+
+    10.- Modificar nombre aplicación en el archivo .gitlab-ci.yml.
+
+    11.- Cambiar el nombre del proyecto Sonarqube en el build.gradle.
+
+    12.- Modificar Readme con los cambios oportunos (Funcionaldiad de la aplicación, despliegue,..).
 
 
 
-## Getting started
+## API Documentation 📄
+Generada mediante OpenAPI Docs
+A tool that simplifies the generation and maintenance of API docs based on the OpenAPI 3 specification for Spring Boot 1.x and 2.x applications.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Disponible en las siguientes URLs:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- /{context-path}/api-docs
+- /{context-path}/swagger-ui.html
 
-## Add your files
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Construido con 🛠️
 
+Herramientas utilizadas para crear el proyecto
+
+* [Gradle](https://gradle.org/) - Manejador de dependencias
+* [Spring Boot](https://spring.io/projects/spring-boot) - Framework Java
+* [NewRelic](https://newrelic.com/) - Monitorizar aplicación
+
+
+## Configuration 🔧
+Parámetros a tener en cuenta para el uso y despliegue de la api:
+
+#### OpenAPI
+- **OPENAPI_DOCS_ENABLED:** Enable or disable OpenAPI Docs (true/false: true by default)
+
+## Pre-requisitos 📋
+
+- Java 17
+- IDE (Intellij 2021.3)
+
+## Ejecución ⌨️
+
+Seleccionar el perfil deseado en application.yml (Recuerda dejar el perfil activo adecuado para cada entorno antes de deslpegar!):
 ```
-cd existing_repo
-git remote add origin https://gitlab.preving.com/a.gomezce/gomez_aitor_apirestjpa.git
-git branch -M master
-git push -uf origin master
+profiles:
+    active: dev #arranques en local contra desarrollo 
 ```
 
-## Integrate with your tools
+## Wiki 📖
 
-* [Set up project integrations](https://gitlab.preving.com/a.gomezce/gomez_aitor_apirestjpa/-/settings/integrations)
+Capturas informativas del proyecto [Wiki]:
 
-## Collaborate with your team
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
 
-## Test and Deploy
+## Build 🛠️
+```
+Gradle.build
+```
 
-Use the built-in continuous integration in GitLab.
+## Despliegue 📦
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Mediante GitLab CI (https://docs.google.com/document/d/1J4dGbX7bXuav1YZuXsbLVeJiTE2Fd86B7n9lvSH13sY)
 
-***
 
-# Editing this README
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Autores ✒️
 
-## Name
-Choose a self-explaining name for your project.
+Contribuyentes principales en el proyecto
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+* **[Roge Gragera](https://gitlab.preving.com/rogelio.gragera)** - *Elaboración del proyecto*
+* **[Felips González](https://gitlab.preving.com/felipe.gonzalez)** - *Lombok, Slf4j*
+* **[Jesús Riolobos](https://gitlab.preving.com/jesus.riolobos)**: 
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+  - Updated Oracle jdbc Driver
+  - Updated JVM to 17-18 compatibility
+  - Updated Gradle version 7.2 => 7.4.2 to work with JVM_18
+  - Upgraded all project framework/libraries:
+    - SpringBoot 2.5.6 => 2.7.1
+    - OpenApi 1.5.2 => 1.6.9
+    - JsonWebToken 0.7.0 => 0.9.1
+    - Bouncycastle jdk16: 1.45 => jdk18: 1.71 (fixed security vulnerabilities: CVE-2020-26939, CVE-2020-15522)
+    - Commons-codec 1.10 => 1.15
+    - Apache Httpclient 4.5.2 => 4.5.13
+    - implementation 'org.json:json:20190722' => 'org.json:json:20220320'
+    - Lombock 1.18.22 => 1.18.24
+    - preving-security 1.0 => 1.1
+  - Added Logback/logstash logging capabilities
+  - Removed several boot WARNINGS:
+    - Deprecated spring.profiles
+    - Improved performance: spring.jpa.open-in-view
+    - oracle.jdbc.driver.OracleDriver was not found
+    - Swagger endpoint security not recommended configuration
+  - Added new spring profile 'local', for testing purposes, with H2 in-memory database that can simulate any comercial database:
+    - IBM DB2
+    - Apache Derby
+    - HSQLDB
+    - MS SQL Server
+    - MySQL
+    - Oracle
+    - PostgreSQL
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Licencia 📄
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Este proyecto está bajo la Licencia de Grupo Preving
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Agradecimientos 🎁
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+* [Plantilla](https://gist.github.com/Villanuevand/6386899f70346d4580c723232524d35a) utilizada para generar este README.md
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---
+⌨️ con ❤️ por [Roge](http://gitlab.preving.com/rogelio.gragera) 😊
