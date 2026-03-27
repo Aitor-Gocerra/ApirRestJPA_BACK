@@ -21,7 +21,7 @@ import javax.sql.DataSource;
 @EnableTransactionManagement
 @EnableJpaRepositories(
         entityManagerFactoryRef = "entityManagerFactory",
-        basePackages = {"com.preving.restapi.base.dao"})
+        basePackages = {"com.preving.restapi.base.models"})
 public class DataBaseConf {
 
     @Primary
@@ -38,7 +38,7 @@ public class DataBaseConf {
             @Qualifier("dataSource") DataSource dataSource) {
         return builder
                 .dataSource(dataSource)
-                .packages("com.preving.restapi.base.domain")
+                .packages("com.preving.restapi.base.models.entitys")
                 .build();
     }
 
