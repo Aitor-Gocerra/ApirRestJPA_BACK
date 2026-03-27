@@ -65,7 +65,7 @@ dependencies {
 	implementation 'com.oracle.database.jdbc:ojdbc11:21.9.0.0'
 
 	// Driver mysql
-	implementation "mysql:mysql-connector-java:6.0.6"
+	implementation 'com.mysql:mysql-connector-j:8.0.33'
 
 	// H2 In-Memory jdbc driver test database https://www.h2database.com/html/main.html
 	implementation "com.h2database:h2"
@@ -87,12 +87,14 @@ dependencies {
 	implementation 'org.json:json:20220320'
 
 	// Librerías para anotaciones y manejo de errores
-	implementation 'org.projectlombok:lombok'
-	testImplementation 'org.projectlombok:lombok'
-	annotationProcessor 'org.projectlombok:lombok'
+	implementation 'org.projectlombok:lombok:1.18.38'
+	testImplementation 'org.projectlombok:lombok:1.18.38'
+	annotationProcessor 'org.projectlombok:lombok:1.18.38'
 
 	// Structured logs in JSON
 	implementation "net.logstash.logback:logstash-logback-encoder:$logbackEncoderVersion"
+
+	implementation 'org.modelmapper:modelmapper:2.3.8'
 }
 
 sonar {
